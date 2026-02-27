@@ -13,6 +13,11 @@ const registrationSchema = new mongoose.Schema({
   email: {
     type: String,
     required: [true, 'Please add an email']
+  },
+  ticketNumber: {
+    type: String,
+    required: true,
+    unique: true
   }
 }, {
   timestamps: true // Automatically adds createdAt and updatedAt

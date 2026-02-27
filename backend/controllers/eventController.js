@@ -148,10 +148,15 @@ const registerForEvent = async (req, res, next) => {
         throw new Error('Already registered with this email');
     }
 
+    // Generate unique ticket number
+    const crypto = require('crypto');
+    const ticketNumber = `TKT-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+
     const registration = await Registration.create({
       eventId,
       studentName,
-      email
+      email,
+      ticketNumber
     });
 
     res.status(201).json(registration);

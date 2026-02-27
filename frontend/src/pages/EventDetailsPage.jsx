@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Calendar, MapPin, Users, ArrowLeft } from 'lucide-react';
+import { Calendar, MapPin, Users, ArrowLeft, CheckCircle, Ticket } from 'lucide-react';
 import { eventService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,6 +17,7 @@ const EventDetailsPage = () => {
   const [registering, setRegistering] = useState(false);
   const [registerError, setRegisterError] = useState(null);
   const [registerSuccess, setRegisterSuccess] = useState(false);
+  const [registrationData, setRegistrationData] = useState(null);
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -40,7 +41,8 @@ const EventDetailsPage = () => {
     setRegisterSuccess(false);
 
     try {
-      await eventService.registerForEvent(id, { studentName, email });
+      const data = await eventService.registerForEvent(id, { studentName, email });
+      setRegistrationData(data);
       setRegisterSuccess(true);
       setStudentName('');
       setEmail('');
@@ -135,9 +137,61 @@ const EventDetailsPage = () => {
             </div>
           ) : (
             <>
-              {registerSuccess && (
-                <div style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', color: 'var(--secondary)', padding: '1rem', borderRadius: '8px', marginBottom: '1rem' }}>
-                  Successfully registered! We look forward to seeing you.
+              {registerSuccess && registrationData && (
+                <div className="ticket-container" style={{ 
+                  marginTop: '1rem',
+                  padding: '1.5rem',
+                  borderRadius: '12px',
+                  background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
+                  color: 'white',
+                  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+                  position: 'relative',
+                  overflow: 'hidden'
+                }}>
+                  {/* Ticket Decals */}
+                  <div style={{ position: 'absolute', top: '-20px', right: '-20px', opacity: '0.1' }}>
+                    <Ticket size={120} />
+                  </div>
+                  
+                  <div style={{ position: 'relative', zIndex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+                      <CheckCircle size={24} />
+                      <h3 style={{ margin: 0, fontSize: '1.25rem' }}>Registration Confirmed!</h3>
+                    </div>
+                    
+                    <div style={{ borderTop: '1px dashed rgba(255,255,255,0.3)', margin: '1rem 0' }}></div>
+                    
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                      <div>
+                        <p style={{ margin: 0, opacity: 0.8, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Ticket Number</p>
+                        <p style={{ margin: 0, fontSize: '1.1rem', fontWeight: 'bold' }}>{registrationData.ticketNumber}</p>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <p style={{ margin: 0, opacity: 0.8, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Event</p>
+                        <p style={{ margin: 0, fontSize: '1rem', maxWidth: '150px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{event.title}</p>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <p style={{ margin: 0, opacity: 0.8, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Attendee</p>
+                      <p style={{ margin: 0, fontSize: '1rem' }}>{registrationData.studentName}</p>
+                    </div>
+                    
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem' }}>
+                      <div>
+                        <p style={{ margin: 0, opacity: 0.8, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</p>
+                        <p style={{ margin: 0, fontSize: '0.9rem' }}>{new Date(event.date).toLocaleDateString()}</p>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>
+                        <p style={{ margin: 0, opacity: 0.8, fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Venue</p>
+                        <p style={{ margin: 0, fontSize: '0.9rem' }}>{event.venue}</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Half Circles for ticket effect */}
+                  <div style={{ position: 'absolute', top: '50%', left: '-10px', transform: 'translateY(-50%)', width: '20px', height: '20px', backgroundColor: 'var(--card-bg)', borderRadius: '50%' }}></div>
+                  <div style={{ position: 'absolute', top: '50%', right: '-10px', transform: 'translateY(-50%)', width: '20px', height: '20px', backgroundColor: 'var(--card-bg)', borderRadius: '50%' }}></div>
                 </div>
               )}
 
