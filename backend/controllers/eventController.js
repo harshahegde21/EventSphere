@@ -183,6 +183,20 @@ const getEventRegistrations = async (req, res, next) => {
   }
 };
 
+// @desc    Get all registrations (Admin only)
+// @route   GET /api/events/registrations/all
+// @access  Private (Admin only)
+const getAllRegistrations = async (req, res, next) => {
+  try {
+    const registrations = await Registration.find()
+      .populate('eventId', 'title')
+      .sort({ createdAt: -1 });
+    res.status(200).json(registrations);
+  } catch (error) {
+    next(error);
+  }
+};
+
 // @desc    Delete an event
 // @route   DELETE /api/events/:id
 // @access  Public (Admin conceptually)
@@ -223,5 +237,6 @@ module.exports = {
   updateEvent,
   registerForEvent,
   getEventRegistrations,
-  deleteEvent
+  deleteEvent,
+  getAllRegistrations
 };

@@ -7,7 +7,8 @@ const {
   updateEvent,
   registerForEvent,
   getEventRegistrations,
-  deleteEvent
+  deleteEvent,
+  getAllRegistrations
 } = require('../controllers/eventController');
 const { protect, adminOnly } = require('../middleware/authMiddleware');
 const multer = require('multer');
@@ -51,6 +52,7 @@ router.route('/:id')
 router.post('/:id/register', protect, registerForEvent);
 
 // Admin can view registrations
+router.get('/registrations/all', protect, adminOnly, getAllRegistrations);
 router.get('/:id/registrations', protect, adminOnly, getEventRegistrations);
 
 module.exports = router;

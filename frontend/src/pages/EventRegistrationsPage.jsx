@@ -53,6 +53,7 @@ const EventRegistrationsPage = () => {
             <tr>
               <th>Student Name</th>
               <th>Email</th>
+              <th>Ticket Number</th>
               <th>Registration Date</th>
             </tr>
           </thead>
@@ -71,6 +72,7 @@ const EventRegistrationsPage = () => {
                     </div>
                   </td>
                   <td>{reg.email}</td>
+                  <td><span className="badge">{reg.ticketNumber}</span></td>
                   <td>{new Date(reg.createdAt).toLocaleString()}</td>
                 </tr>
               ))

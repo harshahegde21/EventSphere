@@ -52,5 +52,9 @@ export const eventService = {
   getRegistrations: async (id) => {
     const response = await api.get(`/events/${id}/registrations`);
     return response.data;
+  },
+  getAllRegistrations: async () => {
+    const response = await api.get('/events/registrations/all');
+    return response.data;
   }
 };

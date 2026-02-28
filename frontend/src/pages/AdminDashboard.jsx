@@ -48,9 +48,14 @@ const AdminDashboard = () => {
           <h1 className="page-title">Admin Dashboard</h1>
           <p className="page-subtitle">Manage events and registrations.</p>
         </div>
-        <Link to="/admin/events/new" className="btn btn-primary">
-          <Plus size={18} /> Create Event
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/admin/registrations" className="btn btn-secondary">
+            <Users size={18} /> View All Tickets
+          </Link>
+          <Link to="/admin/events/new" className="btn btn-primary">
+            <Plus size={18} /> Create Event
+          </Link>
+        </div>
       </div>
 
       <div className="table-container">

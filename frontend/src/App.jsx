@@ -12,6 +12,7 @@ import EventFormPage from './pages/EventFormPage';
 import EventRegistrationsPage from './pages/EventRegistrationsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import AllRegistrationsPage from './pages/AllRegistrationsPage';
 
 // Protected Route for Admin
 const AdminRoute = ({ children }) => {
@@ -86,6 +87,7 @@ function App() {
                 <Route path="/admin/events/new" element={<AdminRoute><EventFormPage /></AdminRoute>} />
                 <Route path="/admin/events/:id/edit" element={<AdminRoute><EventFormPage /></AdminRoute>} />
                 <Route path="/admin/events/:id/registrations" element={<AdminRoute><EventRegistrationsPage /></AdminRoute>} />
+                <Route path="/admin/registrations" element={<AdminRoute><AllRegistrationsPage /></AdminRoute>} />
               </Routes>
             </main>
           </div>
